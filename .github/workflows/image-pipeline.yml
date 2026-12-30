@@ -33,7 +33,7 @@ jobs:
 
       - name: Run image pipeline
         env:
-          PROMPT: ${{ inputs.prompt }}
+          PROMPT: ${{ inputs.prompt }
           TARGET_URL: ${{ inputs.target_url }
         run: python run_pipeline.py
 
