@@ -1,0 +1,45 @@
+name: Image Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: 'Prompt para el generador de imagen'
+        required: true
+        type: string
+      target_url:
+        description: 'URL del generador gratuito (default Perchance)'
+        required: false
+        default: 'https://perchance.org/ai-character-generator'
+        type: string
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Run image pipeline
+        env:
+          PROMPT: ${{ github.event.inputs.prompt || 'Valentina, dark street, lace-up boots, standing, cinematic lighting' }}
+          TARGET_URL: ${{ github.event.inputs.target_url || 'https://perchance.org/ai-character-generator' }
+        run: python run_pipeline.py
+
+      - name: Upload generated image
+        uses: actions/upload-artifact@v4
+        with:
+          name: valentina-image
+          path: output.png
+          if-no-files-found: warn
