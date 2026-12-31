@@ -25,11 +25,11 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install Playwright
+      - name: Install Patchright
         run: |
-          pip install playwright
-          playwright install chromium
-          playwright install-deps chromium
+          pip install patchright
+          patchright install chromium
+          patchright install-deps chromium
 
       - name: Run image pipeline
         env:

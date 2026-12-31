@@ -16,12 +16,9 @@ async def main():
         r = await ctrl.goto(TARGET_URL)
         print(r)
         await ctrl.wait(seconds=3)
-        # Intento de relleno genérico del prompt
         content = await ctrl.get_content(max_chars=3000)
         print(content.get("text_preview", "")[:1500])
-        # Screenshot del estado inicial
         await ctrl.screenshot(path="output_initial.png")
-        # Intento de fill en textarea común
         for sel in ["textarea", "#prompt", "input[type=text]"]:
             fr = await ctrl.fill(sel, PROMPT)
             if fr.get("status") == "success":
